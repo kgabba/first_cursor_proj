@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тетрис by Kamil cursor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">Тетрис by Kamil</h1>
+    </header>
+
+    <main class="game-container">
+      <!-- Левая панель: следующая фигура и управление -->
+      <aside class="side-panel side-panel-left">
+        <section class="panel-block">
+          <h2 class="panel-title">Следующая</h2>
+          <div id="next-canvas-wrapper" class="mini-board">
+            <canvas id="next-canvas" width="120" height="120"></canvas>
+          </div>
+        </section>
+        <section class="panel-block controls-info">
+          <h2 class="panel-title">Управление</h2>
+          <ul class="controls-list">
+            <li>← → — влево / вправо</li>
+            <li>↓ — ускорить вниз</li>
+            <li>↑ — поворот</li>
+            <li>Пробел — сброс вниз</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Игровое поле -->
+      <div class="play-area">
+        <div class="board-wrapper">
+          <canvas id="game-canvas" width="300" height="600"></canvas>
+          <!-- Оверлей только над полем — кнопки остаются кликабельными -->
+          <div id="overlay" class="overlay">
+            <div class="overlay-content">
+              <p id="overlay-text" class="overlay-text">Нажмите «Старт»</p>
+            </div>
+          </div>
+        </div>
+        <div class="game-buttons">
+          <button type="button" id="btn-start" class="btn btn-primary">Старт</button>
+          <button type="button" id="btn-pause" class="btn btn-secondary" disabled>Пауза</button>
+          <button type="button" id="btn-reset" class="btn btn-secondary">Сброс</button>
+        </div>
+      </div>
+
+      <!-- Правая панель: счёт и уровень -->
+      <aside class="side-panel side-panel-right">
+        <section class="panel-block">
+          <h2 class="panel-title">Счёт</h2>
+          <p id="score-value" class="score-value">0</p>
+        </section>
+        <section class="panel-block">
+          <h2 class="panel-title">Уровень</h2>
+          <p id="level-value" class="score-value">1</p>
+        </section>
+        <section class="panel-block">
+          <h2 class="panel-title">Линии</h2>
+          <p id="lines-value" class="score-value">0</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>

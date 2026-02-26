@@ -1,0 +1,265 @@
+/* ===== Tetris — тёмная тема, адаптивная вёрстка ===== */
+
+:root {
+  --bg-page: #0f0f14;
+  --bg-panel: #1a1a24;
+  --bg-board: #0d0d12;
+  --border: #2a2a3a;
+  --text: #e8e8ed;
+  --text-muted: #8888a0;
+  --accent: #00d4aa;
+  --accent-hover: #00f0c0;
+  --btn-primary-bg: #00d4aa;
+  --btn-primary-text: #0f0f14;
+  --btn-secondary-bg: #2a2a3a;
+  --btn-secondary-text: #e8e8ed;
+  --cell-empty: #16161e;
+  --cell-ghost: rgba(255, 255, 255, 0.08);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg-page);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.app {
+  width: 100%;
+  max-width: 720px;
+}
+
+/* ----- Заголовок ----- */
+.header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+/* ----- Основной контейнер: боковые панели + поле ----- */
+.game-container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.side-panel {
+  flex: 0 0 auto;
+  min-width: 140px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.panel-block {
+  margin-bottom: 1rem;
+}
+
+.panel-block:last-child {
+  margin-bottom: 0;
+}
+
+.panel-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.score-value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Мини-поле для следующей фигуры */
+.mini-board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-board);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+#next-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.controls-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ----- Игровая зона ----- */
+.play-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.board-wrapper {
+  position: relative;
+  background: var(--bg-panel);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--shadow);
+}
+
+#game-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Кнопки */
+.game-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #353548;
+}
+
+/* ----- Оверлей только над полем (пауза / игра окончена) ----- */
+.overlay {
+  position: absolute;
+  inset: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-content {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.overlay-text {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+/* ----- Адаптив: узкие экраны ----- */
+@media (max-width: 520px) {
+  .game-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .side-panel-left {
+    order: 2;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .side-panel-left .panel-block {
+    margin-bottom: 0;
+  }
+
+  .play-area {
+    order: 1;
+  }
+
+  .side-panel-right {
+    order: 3;
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .side-panel-right .panel-block {
+    margin-bottom: 0;
+  }
+}
